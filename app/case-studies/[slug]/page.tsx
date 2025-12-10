@@ -35,7 +35,7 @@ export default async function CaseStudyPage({
   return (
     <div>
       {/* Hero Section */}
-      {typedCaseStudy.metadata?.hero_image && (
+      {typedCaseStudy.metadata?.hero_image?.imgix_url && (
         <div className="relative h-96 bg-gray-900">
           <img 
             src={`${typedCaseStudy.metadata.hero_image.imgix_url}?w=2400&h=800&fit=crop&auto=format,compress`}
@@ -131,15 +131,17 @@ export default async function CaseStudyPage({
               <h2 className="text-3xl font-bold text-gray-900 mb-8">Project Gallery</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {typedCaseStudy.metadata.gallery.map((image, index) => (
-                  <div key={index} className="rounded-xl overflow-hidden">
-                    <img 
-                      src={`${image.imgix_url}?w=800&h=600&fit=crop&auto=format,compress`}
-                      alt={`Gallery image ${index + 1}`}
-                      className="w-full h-64 object-cover"
-                      width={800}
-                      height={600}
-                    />
-                  </div>
+                  image?.imgix_url && (
+                    <div key={index} className="rounded-xl overflow-hidden">
+                      <img 
+                        src={`${image.imgix_url}?w=800&h=600&fit=crop&auto=format,compress`}
+                        alt={`Gallery image ${index + 1}`}
+                        className="w-full h-64 object-cover"
+                        width={800}
+                        height={600}
+                      />
+                    </div>
+                  )
                 ))}
               </div>
             </section>

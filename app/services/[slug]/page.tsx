@@ -61,7 +61,7 @@ export default async function ServicePage({
         </div>
 
         {/* Featured Image */}
-        {typedService.metadata?.featured_image && (
+        {typedService.metadata?.featured_image?.imgix_url && (
           <div className="mb-12 rounded-xl overflow-hidden">
             <img 
               src={`${typedService.metadata.featured_image.imgix_url}?w=1200&h=600&fit=crop&auto=format,compress`}
